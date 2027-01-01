@@ -1,0 +1,41 @@
+# Tries out every change: does the code read, are the rules kept, does the page build and work? It uses no key and may change nothing,
+# so it is safe to run on what strangers send in. Never add a secret here, and never use pull_request_target.
+name: Check
+on:
+  pull_request:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: "check-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  check:
+    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }} # minutes cost something only in a private project
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24 }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.10" }
+      - name: The code reads
+        run: |
+          python -m compileall -q run.py live tests tools
+          for f in $(git ls-files '*.js' '*.mjs' ':!web/public'); do node --check "$f" || exit 1; done
+          for f in $(git ls-files '*.sh'); do bash -n "$f" || exit 1; done
+          for f in $(git ls-files '*.json' ':!web/public'); do python -m json.tool "$f" > /dev/null || { echo "::error file=$f::not valid JSON"; exit 1; }; done
+      - name: The rules are kept
+        run: |
+          python tests/collect.py
+          python live/test_makers.py
+          cd live && python test_guard.py && node --test reach/test.mjs
+      - name: The page works
+        run: |
+          pip install -q playwright==1.66.1
+          playwright install --with-deps --only-shell chromium
+          python tests/page.py --pictures shots
+      - name: What it looked like
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: pictures, path: shots, retention-days: 7, if-no-files-found: ignore }

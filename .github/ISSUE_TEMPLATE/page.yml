@@ -1,0 +1,17 @@
+name: The page does something odd
+description: Something looks off, does not work, or is slow.
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, and what did you expect? A picture says a lot.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: On what?
+      placeholder: iPhone with Safari
+    validations:
+      required: true

@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Add a plugin
+    url: https://github.com/gvkhosla/pi-roam-plugins-community/issues/new?template=submit.yml
+    about: Paste its link. A program looks at it, and nobody has to approve it.
+  - name: A plugin does something bad
+    url: https://github.com/gvkhosla/roamhub/security/advisories/new
+    about: Steals, destroys or deceives? Tell us in private.
+  - name: Help with Pi Roam itself
+    url: https://docs.earendil.com/pi/latest/roam
+    about: Pi Roam is made by Earendil. This project only lists plugins for it.

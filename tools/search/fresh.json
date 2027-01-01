@@ -1,0 +1,537 @@
+[
+{
+"wish": "somebody should argue against my plan",
+"good": [
+"Yoliani/pi-roam-stack/plugins/pi-roam-council",
+"diegopetrucci/pi-roam-plugins/plugins/contrarian",
+"jeamy/pi-roam-plan-table",
+"minhtri2710/orchestrator-roam",
+"thelaggingway/pi-roam-plugins/council"
+]
+},
+{
+"wish": "keep my laptop from falling asleep",
+"good": [
+"PedroKlein/pi-roam-plugins/plugins/away",
+"PosvdM/pi-roam-keep-awake",
+"thehumanworks/pi-roam-plugins/keep-awake"
+]
+},
+{
+"wish": "what did this chat cost me",
+"good": [
+"HazAT/ultimate/plugins/context",
+"aviralmansingka/dotfiles/pi-roam/plugins/rex-usage",
+"crpier/dotfiles/pi-roam-plugins/turn-stats",
+"danieldekay/pi-subagent-usage",
+"ekajaya740/pi-roam-cost-meter",
+"forge-z/pi-roam-apps/plugins/stats",
+"itlantu/pi-roam-cost",
+"jal-co/pi-roam-stuff/plugins/usage",
+"jonathan-s/pi-roam-neuralwatt",
+"kapdon/pi-roam-stats",
+"oscabriel/cairn/plugins/budgets",
+"sinply/pi-roam-session-usage",
+"thelaggingway/pi-roam-plugins/stats"
+]
+},
+{
+"wish": "reply to just one sentence of a long answer",
+"good": [
+"Firstp1ck/pi-coding-agent-forge/pi-roam-cite",
+"Mt1Gr/agents-native-slopware/pi-roam/plugins/selection-actions",
+"PedroKlein/pi-roam-plugins/plugins/annotate",
+"StevenWong12/pi-roam-quick-quote",
+"Yassimba/loom/extensions/cite",
+"Yoliani/pi-roam-stack/plugins/pi-roam-annotations",
+"afar-cmyk/roam-extras/plugins/quote-selection",
+"bakerryd/pi-roam-stuff/reply-popup",
+"bobvanderlinden/pi-roam-plugins/selection-menu",
+"btcjon/pi-roam-pack/plugins/ruddir-selection-bar",
+"btcjon/pi-roam-plugins/plugins/selection-bar",
+"dbachelder/pi-roam-cite",
+"diegopetrucci/pi-roam-plugins/plugins/quote-reply",
+"ekajaya740/pi-roam-quote-reply",
+"geronimi73/pi-roam-quote-selection",
+"giuseppeg/pi-continuo/plugins/comments",
+"henn1001/pi-roam-stuff/packages/quote-reply",
+"limouren/pi-roam-plugins/src/quote-selection",
+"metmirr/pi-roam-plugins/quote-selection",
+"michaelchiche/pi-roam-plugins/plugins/quote-selection",
+"mjrmyr/pi-roam-quote-selection",
+"pasky/pi-roam-plugins/plugins/quote-react",
+"petriakovenko/pi-quote-comment",
+"pzyyll/pi-myagent/roam/quote-selection",
+"rgbkrk/pi-add-to-chat",
+"rock3r/pi-roam-plugins/plugins/quote-selection",
+"rolandkakonyi/pi-roam-annotations",
+"sagmans/pi-roam-annotations",
+"sinaptia/pi-roam-chat-annotations",
+"sonlndv/pi-roam-plugins/annotation",
+"sotte/pi-roam-quote-selection",
+"unreallucas/pi-roam-plugins/packages/selection",
+"viperfx/pi-roam-plugins/plugins/quote-actions"
+]
+},
+{
+"wish": "open my project in vs code",
+"good": [
+"AfzalivE/pi-roam-plugins/plugins/open-in",
+"EchelonOne-io/pi-roam-open-in",
+"codecorsair/pi-roam-open-in",
+"disintegrator/regolith/plugins/vscode",
+"henn1001/pi-roam-stuff/packages/app-launcher",
+"kht6163/pi-roam-plugins/plugins/vscode",
+"sbesselsen/pi-roam-plugins/plugins/vscode"
+]
+},
+{
+"wish": "write my commit messages for me",
+"good": [
+"335g/pi-roam-plugins/plugins/autocommit",
+"WissemHajbi/pi-roam-commit-studio",
+"gdezan/pi-gd/roam/plugins/gd-git"
+]
+},
+{
+"wish": "put my chats into folders",
+"good": [
+"Mt1Gr/agents-native-slopware/pi-roam/plugins/session-drag",
+"afar-cmyk/roam-extras/plugins/projects-group",
+"bakerryd/pi-roam-stuff/rail-select",
+"codyde/pi-roam-sections",
+"disintegrator/regolith/plugins/labels",
+"edikabe/pi-roam-spaces",
+"jacobhausler/pi-roam-folder",
+"kanker2/pi-roam-session-tags",
+"vantuh/pi-roam-plugins/tags"
+]
+},
+{
+"wish": "look after my household budget",
+"good": [
+"lanquarden/manolo/household/plugin",
+"petriakovenko/pi-ledger",
+"thelaggingway/pi-roam-office/plugins/money",
+"tomgeorge/dotfiles/pi-roam/budget"
+]
+},
+{
+"wish": "save links to read later",
+"good": [
+"adlrocha/nibble/pi-roam/link-inbox/plugin",
+"jeroendee/pi-roam-plugins/plugins/journal",
+"oddship/pi-roam-plugins/plugins/oddship.reader"
+]
+},
+{
+"wish": "react with an emoji",
+"good": [
+"IgorWarzocha/howaboua-agent-stuff/roam/plugins/reactions",
+"btcjon/pi-roam-pack/plugins/ruddir-message-actions",
+"btcjon/pi-roam-plugins/plugins/message-actions",
+"edikabe/pi-roam-cue",
+"pasky/pi-roam-plugins/plugins/mood",
+"pasky/pi-roam-plugins/plugins/quote-react",
+"saariuslystoned/pi-roam-chat-replies"
+]
+},
+{
+"wish": "back up everything",
+"good": [
+"adlrocha/nibble/roam-plugin/plugin",
+"chrisbyboston/pi-roam-plugins/plugins/s3-backup",
+"etiennecrb/pi-roam-plugins/config-backup",
+"forge-z/pi-roam-apps/plugins/backups",
+"rcarmo/pi-roam-plugins/plugins/restic"
+]
+},
+{
+"wish": "gemini",
+"good": [
+"EstebanForge/pi-roam-plugins/plugins/antigravity-provider",
+"IgorWarzocha/howaboua-agent-stuff/roam/plugins/google-interactions-provider-beta",
+"IgorWarzocha/howaboua-agent-stuff/roam/plugins/live-voice",
+"Kadomis/pi-roam-speak-to-window",
+"PyModel/antigravity-mcp/roam",
+"Yoliani/pi-roam-stack/plugins/pi-roam-antigravity",
+"dmallory42/pi-roam-plugins/plugins/antigravity",
+"gdezan/pi-gd/roam/plugins/antigravity",
+"giovacalle/pi-roam-plugins/antigravity",
+"huaxel/dotfiles/config/pi/plugins/antigravity",
+"jellli/antigravity.acp",
+"michalvavra/agents/apps/pi-roam/plugins/antigravity-provider",
+"rajivmehtaflex/assistant-plugins/junctionai-realtime-voice",
+"reluem/pi-roam-cursor",
+"rigelblu/pi-rbf/roam-plugins/rbf-agy",
+"thelaggingway/pi-roam-plugins/acp",
+"tshu-w/dotfiles/config/pi/plugins/antigravity-bridge/roam",
+"vitillo/pi-google-subscription",
+"yulqen/pi-roam-acp"
+]
+},
+{
+"wish": "openrouter",
+"good": [
+"IliaFF/my_pi_roam/plugins/openrouter-providers",
+"andulv/my-pi-roam/plugins/provider-quotas",
+"hawkrives/pi-plugins/quota",
+"smeidu/pi-roam-ux-reframe-usage"
+]
+},
+{
+"wish": "figma",
+"good": [
+"forktheseguys/pig",
+"kht6163/pi-roam-plugins/plugins/mcp-manager",
+"michaelchiche/pi-roam-plugins/plugins/figma"
+]
+},
+{
+"wish": "google drive",
+"good": [
+"andulv/my-pi-roam/plugins/google-drive",
+"matthias/pi-roam-connections/plugins/connections",
+"rtpm/pi-roam-google-workspace-mcp"
+]
+},
+{
+"wish": "slack",
+"good": [
+"EchelonOne-io/pi-roam-slack",
+"EstebanForge/pi-roam-plugins/plugins/slack-me",
+"PepijnSenders/pi-roam-plugins/connectors",
+"QuangThai/pi-roam-slack",
+"chrisbyboston/pi-roam-plugins/plugins/slack-mcp",
+"isagi-y0ichi/pi-slack/pi-slack",
+"kensonjohnson/roam-tools/plugins/slack",
+"rowantran/pi-extensions/roam/slack-bot"
+]
+},
+{
+"wish": "a picture as my background",
+"good": [
+"FasalZein/pi-roam-arc/arcs",
+"KaviiSuri/pi-jama/plugins/look",
+"edikabe/pi-roam-prism",
+"heinz-evil-inc/pi-roam-gallery-themes",
+"heyhuynhgiabuu/pi-roam-theme",
+"jerrywu001/pi-roam-plugins/packages/conversation-nav",
+"sagmans/pi-roam-lookie"
+]
+},
+{
+"wish": "explain this code like im five",
+"good": [
+"Excoriate/pi-roam-workbench",
+"PedroKlein/pi-roam-plugins/plugins/explainers",
+"foxytanuki/pi-roam-plugins/plugins/explain",
+"markdlabrecque/pi-explainer",
+"rahimnathwani/pi-roam-plugins/plugins/walkthroughs",
+"sounkou-bioinfo/pi-roam-line-explain"
+]
+},
+{
+"wish": "catch me up on what happened while i was away",
+"good": [
+"335g/pi-roam-plugins/plugins/summary",
+"EstebanForge/pi-roam-plugins/plugins/at-a-glance",
+"SavingFrame/pi-plugins/agenda",
+"jeremynikolic/pi-roam-where-we-at",
+"moeghashim/tenpi/pickup",
+"pasky/pi-roam-plugins/plugins/session-summary",
+"sirsean/pi-roam-activity"
+]
+},
+{
+"wish": "run python notebooks",
+"good": [
+"IgorWarzocha/howaboua-agent-stuff/roam/plugins/codex-conversion",
+"Vzlentin/pi-ipython/extensions/roam",
+"lutfikeskin/pi-roam-notebook",
+"sounkou-bioinfo/pi-roam-quarto",
+"vcode11/pi-roam-jupyter"
+]
+},
+{
+"wish": "rss reader",
+"good": [
+"monk3yd/pi-roam-feed",
+"oddship/pi-roam-plugins/plugins/oddship.reader"
+]
+},
+{
+"wish": "agents that get better over time",
+"good": [
+"atbrace/pi-roam-self-improvement",
+"irfansofyana/my-pi-roam/plugins/learned-skills",
+"madearga/pikuka-plugins/plugins/memory",
+"patricktree/pi-roam-autoretro"
+]
+},
+{
+"wish": "talk to my other pi",
+"good": [
+"IsroilovA/pi-roam-switchboard",
+"Mearman/pi-roam-peers",
+"PosvdM/pi-roam-homes/packages/courier",
+"alessandrojcm/pi-session-sync",
+"rolandkakonyi/pi-roam-remote-sessions",
+"tomgeorge/dotfiles/pi-roam/tailscale"
+]
+},
+{
+"wish": "look at a protein in 3d",
+"good": [
+"nabajitb/pi-roam-mol-blender",
+"sounkou-bioinfo/pi-roam-bio"
+]
+},
+{
+"wish": "play doom",
+"good": [
+"ankitson/roamans/doom-roam"
+]
+},
+{
+"wish": "my agent has its own email address",
+"good": [
+"compostableai/agentmailbox-pi-roam",
+"geronimi73/pi-roam-mailer"
+]
+},
+{
+"wish": "who is on holiday this week",
+"good": [
+"skippednote/pi/plugins/time-off",
+"thelaggingway/pi-roam-office/plugins/people"
+]
+},
+{
+"wish": "make the text bigger",
+"good": [
+"erwagasore.tngl.sh/pi-roam-fontify",
+"narumiruna/pi-roam-plugins/packages/fonts",
+"nufegia/pi-roam-ui-themes",
+"trongthanh/pi-roam-plugins/packages/ui-preferences",
+"w3cj/pi-roam-styles",
+"wangyuxinwhy/roam-plus/roam-typography",
+"xingkaixin/pi-roam-plugins/pi-roam-appearance"
+]
+},
+{
+"wish": "see the git history as a graph",
+"good": [
+"Narwhai/pi-roam-jj",
+"hawkrives/pi-plugins/jj",
+"locnbk2002/pi-light-roam/plugins/git-graph",
+"omnesiac/pi-roam-plugins/plugins/commit-viewer"
+]
+},
+{
+"wish": "pick a model automatically for each task",
+"good": [
+"1WorldCapture/pi-roam-plugins/plugins/model-routing",
+"huaxel/dotfiles/config/pi/plugins/blended-providers",
+"locnbk2002/pi-light-roam/plugins/effort-judge",
+"locnbk2002/pi-light-roam/plugins/models",
+"pratikgajjar/pi-roam-town",
+"utsengar/pi-roam-subscription-maxxer"
+]
+},
+{
+"wish": "my coffee recipes",
+"good": [
+"dinhtungdu/pi-roam-plugins/packages/coffee"
+]
+},
+{
+"wish": "pdf of a bedtime story",
+"good": []
+},
+{
+"wish": "sell my car",
+"good": []
+},
+{
+"wish": "baby names",
+"good": []
+},
+{
+"wish": "split the rent with my flatmates",
+"good": []
+},
+{
+"wish": "learn to play the piano",
+"good": [
+"PedroKlein/tom/plugins/tom"
+]
+},
+{
+"wish": "dictate in hebrew",
+"good": [
+"yairwein/roam-voice"
+]
+},
+{
+"wish": "voise",
+"good": [
+"1WorldCapture/pi-roam-plugins/plugins/tts",
+"AmineMerad/pi-voice-roam",
+"AngelGarzaDev/Pirome/plugins/hands-free",
+"Eirote/pi-roam-home-assistant-voice/pi-plugin",
+"EstebanForge/pi-roam-plugins/plugins/voice-input",
+"Firerer/pi-roam-dictation",
+"HazAT/ultimate/plugins/aloud",
+"IgorWarzocha/howaboua-agent-stuff/roam/plugins/live-voice",
+"Kadomis/pi-roam-speak-to-window",
+"KonstantinPakulev/voice-dictation",
+"PRJXAI/pi-roam-freehands/freehands",
+"PepijnSenders/pi-roam-plugins/voice",
+"andornaut/pi-roam-whisper-dictation",
+"badlogic/pi-roam-voice",
+"bruno-garcia/pi-roam-voice",
+"btcjon/pi-roam-pack/plugins/ruddir-voice",
+"chrisbyboston/pi-roam-plugins/plugins/dictation",
+"codecorsair/pi-roam-dictate",
+"crpier/pi-roam-plugins/voice",
+"deephbz/HyperCarrier-alpha/apps/voice-desk/plugin",
+"forge-z/pi-roam-apps/plugins/voice",
+"fosskar/pi-roam-plugins/voice",
+"geminixiang/pi-roam-plugins/plugins/pi-roam-dictation",
+"geronimi73/pi-roam-tinyasr",
+"giuseppeg/pi-continuo/plugins/speech",
+"globo-gobo-99/bottle-voice",
+"hawkrives/pi-plugins/dictation",
+"heyhuynhgiabuu/pi-roam-voice",
+"jan-bures/pi-roam-plugins/dictation/plugin",
+"jan-bures/pi-roam-plugins/voice/plugin",
+"kensonjohnson/roam-tools/plugins/dictation",
+"markdlabrecque/pi-voice-mode",
+"mars-llm/pi-roam-voice-dispatch",
+"maurimura/pi-roam-extras/plugins/dictation",
+"minhtri2710/voice-roam",
+"mjrmyr/pi-roam-voice",
+"narumiruna/pi-roam-plugins/packages/codex-voice",
+"omnesiac/pi-roam-plugins/plugins/voice",
+"rajivmehtaflex/assistant-plugins/junctionai-voice",
+"ram4-dev/rstack-pi-roam-plugins/plugins/pi-dictado",
+"rgbkrk/pi-plugins/plugins/voice",
+"rock3r/pi-roam-plugins/plugins/voice-dictation",
+"selop/raspberry-pi5-pi-roam/plugins/speech",
+"unreallucas/pi-roam-plugins/packages/dictation",
+"vantuh/pi-roam-plugins/dictation",
+"vantuh/pi-roam-plugins/read-aloud",
+"wbg/pi-roam-voice/plugins/voice",
+"yairwein/roam-voice"
+]
+},
+{
+"wish": "thmes",
+"good": [
+"Adolanium/pi-roam-mothlight",
+"AlucarDWeb/pi-tern-look",
+"DFilipeS/pi-roam-plugins/minimal",
+"DrOlu/hyp-aesthetic",
+"EchelonOne-io/pi-roam-themes",
+"EstebanForge/pi-roam-plugins/plugins/theme-catppuccin-mocha",
+"Firstp1ck/pi-coding-agent-forge/pi-roam-themes",
+"KaviiSuri/pi-jama/plugins/look",
+"Narwhai/pi-roam-themes",
+"PedroKlein/pi-roam-plugins/plugins/themes",
+"QuangThai/pi-roam-theme",
+"Soleone/gilt/apps/pi-roam",
+"T3-Venture-Labs-Limited/pi-roam-plugins/omarchy-theme",
+"Wpelletier01/my-pi/gruvbox",
+"Yassimba/loom/extensions/loom-theme",
+"a1121611810/pi-roam-skins",
+"aliou/pi-roam-plugins/plugins/senzu",
+"apoapostolov/pi-roam-extensions/packages/session-highlight",
+"arthurnw/pi-roam-themes",
+"aviralmansingka/dotfiles/pi-roam/plugins/rex-theme",
+"bestdonger/pi-roam-aurora-glass",
+"bitbloxhub/nixos-config/nix/pi-roam/theme",
+"brutaldeluxe82/pi-roam-cyberpunk",
+"btcjon/pi-roam-pack/plugins/ruddir-theme",
+"btcjon/pi-roam-plugins/plugins/theme",
+"cccccccccccccccccnrd/.config/pi/roam-setup/detuned",
+"claudejaune/OmaRoam/omaroam-themes",
+"codyde/hatchway-theme/theme",
+"crpier/dotfiles/pi-roam-plugins/macchiato",
+"damtzi/pi-roam-ink-meridian",
+"damtzi/pi-roam-themes",
+"disintegrator/regolith/plugins/theme",
+"dmallory42/pi-roam-plugins/plugins/panel",
+"domvox/pi-roam-theme-manager",
+"edikabe/pi-roam-prism",
+"efeguerrero/roam-plugins/plugins/primitives",
+"efeguerrero/roam-plugins/plugins/theme",
+"evolify/pi-roam-modern-ui",
+"fbraza/amp-for-pi/plugins/amp-look",
+"forge-z/pi-roam-apps/plugins/clean-ui",
+"fzizzle/phiolet-pi",
+"geminixiang/pi-roam-plugins/plugins/pi-roam-mochi",
+"goncharom/my-pi/packages/roam/plugins/pi-true-black",
+"hashnbash/pi-roam/extensions/owl",
+"heinz-evil-inc/pi-roam-gallery-themes",
+"heyhuynhgiabuu/pi-roam-look",
+"heyhuynhgiabuu/pi-roam-theme",
+"huanhc1311/pi-gruvbox-theme",
+"igouss/pi-roam-effect-ui/plugins/effect-ui",
+"jal-co/pi-roam-stuff/plugins/pierre-theme",
+"jhnguyy/pi-env/src/roam/gruvbox",
+"jianjustin/pi-roam-plugins/plugins/rui-theme",
+"leandrocp/pi-roam-lumis-themes",
+"limouren/pi-roam-linear",
+"luongnv89/pi-roam-plugins/plugins/themes",
+"maplezzk/pi-roam-plugins/packages/pi-swarm-theme",
+"markdlabrecque/pi-theme",
+"matthias/pi-roam-wizards-apps/plugins/themes",
+"metmirr/pi-roam-plugins/ember-theme",
+"moeghashim/tenpi/theme",
+"narumiruna/pi-roam-plugins/packages/soft-layers",
+"nferro/pi-roam-plugins/pure-black",
+"nufegia/pi-roam-ui-themes",
+"palmamartin/pi-roam-oscilloscope",
+"pzyyll/pi-myagent/roam/ext-theme",
+"ram4-dev/rstack-pi-roam-plugins/plugins/pi-ram4-look",
+"rcarmo/pi-roam-plugins/plugins/themes",
+"rgbkrk/pi-plugins/plugins/theme",
+"rolandkakonyi/pi-roam-quick-session",
+"rolandkakonyi/pi-roam-themes/themes/frost",
+"ronsanzone/pi-roam-plugins/plugins/themes",
+"rowantran/pi-extensions/roam/look-and-feel",
+"ryg40/tenant-pi-roam-core/plugins-local/torch-light",
+"sbesselsen/pi-roam-plugins/plugins/catppuccin",
+"smeidu/pi-roam-ux-reframe-themes",
+"spacewrks/pi-plugins/packages/shell",
+"sudoish/pi-themes",
+"svensvx/pi-roam-flexoki/flexoki",
+"sviataslau/pi-roam-instrument-theme",
+"trongthanh/pi-roam-plugins/packages/ui-preferences",
+"vantuh/pi-roam-plugins/theme",
+"w3cj/pi-roam-themes",
+"wangyePHD/pi-roam-plugins/plugins/cli-themes",
+"xingkaixin/pi-roam-plugins/pi-roam-appearance",
+"zminsc/pi-roam-plugins/pi-roam-tokyonight",
+"ztomas-codes/pi-roam-phoenix-theme"
+]
+},
+{
+"wish": "obsidan",
+"good": [
+"T3-Venture-Labs-Limited/pi-roam-plugins/journal",
+"T3-Venture-Labs-Limited/pi-roam-plugins/vault-memory",
+"Wpelletier01/my-pi/calendar",
+"Wpelletier01/my-pi/markdown-viewer",
+"btcjon/pi-roam-plugins/plugins/theme",
+"gefersonhess/pi-roam-plugins/plugins/vault",
+"globo-gobo-99/bottle-obsidian",
+"rcarmo/pi-roam-plugins/plugins/flint",
+"silacode/pi-roam-memory",
+"soulwaxx/obsidian-second-brain",
+"tavon-ai/pi-obsidian-base",
+"unreallucas/pi-roam-plugins/packages/notes"
+]
+}
+]

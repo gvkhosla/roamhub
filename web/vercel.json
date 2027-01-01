@@ -1,0 +1,111 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "*": false,
+      "**": false,
+      "live": true
+    }
+  },
+  "cleanUrls": true,
+  "outputDirectory": "public",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.roamhub.dev"
+        }
+      ],
+      "destination": "https://roamhub.dev/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/pi-roam-plugins",
+      "destination": "https://roamhub.dev/",
+      "permanent": true
+    },
+    {
+      "source": "/pi-roam-plugins/:path((?!(?:(?:plugins|collections|reach)\\.json|(?:live|data)\\.js|badge\\.svg|share-\\d\\.png|feed\\.xml|llms\\.txt)$).+)",
+      "destination": "https://roamhub.dev/:path",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "pi-roam-plugins.vercel.app"
+        }
+      ],
+      "destination": "https://roamhub.dev/",
+      "permanent": true
+    },
+    {
+      "source": "/collections/first-evening",
+      "destination": "/collections/first-day",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; script-src 'self' 'sha256-1R3JD4k9yqgH5YYkHoKhk9CwU0YPXz851mKXNOOEgFQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; img-src 'self' data: blob: https://github.com https://*.githubusercontent.com https://github-production-user-asset-6210df.s3.amazonaws.com https://pbs.twimg.com; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(js|css)",
+      "has": [
+        {
+          "type": "query",
+          "key": "v"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(woff2|webp)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/pi-roam-plugins/:path((?:plugins|collections|reach)\\.json|(?:live|data)\\.js|badge\\.svg|share-\\d\\.png|feed\\.xml|llms\\.txt)",
+      "destination": "/:path"
+    }
+  ]
+}

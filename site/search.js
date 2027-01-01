@@ -1,0 +1,40 @@
+/* The search. Loaded when somebody is about to type; nothing they write leaves the browser.
+   Two things decide: the words themselves (rare ones count more, a slip of the finger is mended), and what they mean: words.bin holds a small vector for each of 5,000 everyday words, a plugin's vector is the sum of its own words (tools/search/train.py). Without words.bin the words alone decide.
+   Measure every change: node tools/search/test.mjs */
+window.Seek=(P,TERR,IDEAS)=>{
+  const ALIKE=['phone iphone ios mobile android pwa','voice dictate dictation speech microphone speak aloud transcribe talk','usage quota limit limits allowance meter','spend cost budget expensive money price','worktree worktrees','pretty prettier beautiful theme themes colour color colours colors look skin palette','browser chrome safari firefox','memory remember recall','notify notification notifications alert alerts ping push','secret secrets password passwords 1password vault keychain credentials','kanban board','todo todos to-do task tasks checklist','schedule scheduled scheduler cron automation automations recurring timer','git github gitlab pr prs','pr prs pull','diff diffs review','session sessions thread threads chat chats conversation conversations','coordinator orchestrator orchestrate delegate supervisor','picture pictures image images photo','database sql postgres sqlite','calendar agenda events','mail email gmail inbox outlook','excel spreadsheet spreadsheets word powerpoint office','note notes markdown','server ssh remote host hosting','safety safe dangerous risky destructive approve approval approvals permission permissions guard','sandbox container containers docker vm','font fonts typography typeface','sidebar rail navigation','translate translation language languages','context compaction compact','question questions ask form','game games play','computer desktop mac','research papers sources citations','music songs audio spotify','model models provider providers','search find','chinese 中文 简体中文 汉化','shortcut shortcuts hotkey hotkeys keyboard','delete deletes remove erase','undo rewind checkpoint checkpoints revert'].map(r=>r.split(' '));
+  const NAMES=new Set('obsidian notion spotify gmail github gitlab safari firefox chrome 1password postgres sqlite excel docker outlook'.split(' ')); // a name finds only itself
+  const SKIP=new Set('a an the for to of in on at by off up out my me i we you your our it its this that these those which what who when where how why is are be am was do does did done can could should would will with without and or not no so if then than from into as about have has had get gets got make makes let lets give want wanna need needs like please some something somebody someone any anything every everything all thing things way ways just only also too very there here us them they he she his her plugin plugins pi roam'.split(' '));
+  const plain=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,''), cut=s=>plain(s).match(/[\p{L}\p{N}]+/gu)||[];
+  // The root of a word, roughly: the same rule as in tools/search/train.py.
+  const stem=w=>{ if(w.length<4||/[^a-z]/.test(w)) return w; if(w.length>4&&w.endsWith('ies')) w=w.slice(0,-3)+'y'; else if(w.endsWith('s')&&!/(ss|us|is)$/.test(w)) w=w.slice(0,-1); for(const e of ['ing','ed']) if(w.endsWith(e)&&w.length-e.length>2&&/[aeiouy]/.test(w.slice(0,-e.length))){ w=w.slice(0,-e.length).replace(/([bdgkmnprtv])\1$/,'$1'); break; } return w.length>3&&w.endsWith('e')?w.slice(0,-1):w; };
+  const N=P.length, USED=new Map(), COUNT=new Map();
+  const T=P.map(p=>{ const f=[[p.name,1],[p.desc,.62],[IDEAS[p.idea]||'',.3],[TERR[p.t],.3],[p.repo,.5]].map(([s,k])=>({s:plain(s),w:new Set(cut(s)),r:new Set(cut(s).map(stem)),k})); for(const w of new Set(f.flatMap(x=>[...x.w]))) USED.set(w,(USED.get(w)||0)+1); for(const r of new Set([...f[0].r,...f[1].r])) COUNT.set(r,(COUNT.get(r)||0)+1); return f; });
+  const TWINS=new Map(); for(const f of T) TWINS.set(f[0].s,(TWINS.get(f[0].s)||0)+1);
+  const rare=r=>Math.log(1+N/(1+(COUNT.get(r)||0)))/Math.log(1+N);
+  // How well one word fits one plugin: the word itself, its root, its beginning, or a piece of a name.
+  const fit=(f,x,r,open)=>{ let best=0; for(const {s,w,r:R,k} of f){ const v=w.has(x)?1:R.has(r)?.92:x.length>1&&open&&[...w].some(y=>y.startsWith(x))?.7:x.length>3&&s.includes(x)?.35:0; if(v*k>best) best=v*k; } return best; };
+  const close=(a,b)=>{ if(Math.abs(a.length-b.length)>1) return false; let i=0; while(i<a.length&&a[i]===b[i]) i++; const A=a.slice(i),B=b.slice(i); return A.slice(1)===B.slice(1)||A.slice(1)===B||A===B.slice(1)||(A[0]===B[1]&&A[1]===B[0]&&A.slice(2)===B.slice(2)); };
+  /* ---- meaning ---- */
+  let V=null; const vec=words=>{ const v=new Float32Array(V.d); let n=0; for(const w of words){ const at=V.ix.get(stem(w)); if(at===undefined) continue; n++; for(let k=0;k<V.d;k++){ const b=V.b[V.o+at*V.d/2+(k>>1)]; v[k]+=(k&1?b&15:b>>4)-8; } } const m=Math.hypot(...v)||1; return n?Object.assign(v.map(x=>x/m),{n}):null; };
+  // How much a word says: "use" and "find" say little, "family" and "expensive" a lot. The length of its vector knows.
+  const weight=r=>{ const at=V?.ix.get(r); if(at===undefined) return 1; let s=0; for(let k=0;k<V.d/2;k++){ const b=V.b[V.o+at*V.d/2+k]; s+=((b>>4)-8)**2+((b&15)-8)**2; } return Math.min(1.2,Math.sqrt(s)/A.say); };
+  const learn=buffer=>{ const h=new DataView(buffer), n=h.getUint32(0,true), d=h.getUint32(4,true), l=h.getUint32(8,true), b=new Uint8Array(buffer); V={d,b,o:12+l,ix:new Map(new TextDecoder().decode(b.subarray(12,12+l)).split(' ').map((w,i)=>[w,i]))}; V.p=P.map(p=>vec(cut(p.name+': '+p.desc).slice(0,48))); };
+  const A={lex:1,mean:1.3,love:.02,name:.5,keep:.62,say:20,sure:.96,none:.8,like:.6,...(window.SEEK||{})};
+  function find(text){
+    const t=plain(text).trim(); if(/^[\w.-]+\/[\w.-]+/.test(t)){ const l=P.filter(p=>p.key.toLowerCase().startsWith(t)); if(l.length) return {list:l.map(p=>[p,1]),words:[],sure:true}; }
+    const said=cut(t); let w=said.filter(x=>!SKIP.has(x)), mended=''; if(!w.length) w=said; const last=said[said.length-1];
+    // A word nobody uses may be a slip of the finger: take the commonest word one letter away.
+    w=w.map(x=>{ if(x.length<4||COUNT.has(stem(x))||V?.ix.has(stem(x))||[...USED.keys()].some(v=>v.startsWith(x))) return x; const c=[...USED].filter(([v])=>v.length>3&&close(x,v)).sort((a,b)=>b[1]-a[1])[0]; if(c) mended=c[0]; return c?c[0]:x; });
+    const also=w.map(x=>x.length>1&&!NAMES.has(x)?[...new Set(ALIKE.filter(r=>r.includes(x)).flat())].filter(y=>y!==x&&stem(y)!==stem(x)):[]), root=w.map(stem), heavy=root.map(r=>rare(r)*weight(r)), sum=heavy.reduce((a,b)=>a+b,0)||1;
+    const q=V&&vec(mended?w:said.filter(x=>!/^(pi|roam|plugins?)$/.test(x))), phrase=w.join(' ');
+    const rated=P.map((p,i)=>{ const f=T[i]; let lex=0, all=true; if(p.maker.toLowerCase()===t) lex=sum; else w.forEach((x,k)=>{ let v=fit(f,x,root[k],x===last||w.length===1); if(v<.5) for(const y of also[k]) if(f.some(g=>g.w.has(y))) v=Math.max(v,fit(f,y,stem(y))*A.like); if(!v) all=false; lex+=v*heavy[k]; }); lex/=sum;
+      const d=q&&V.p[i], mean=d?Math.max(0,q.reduce((s,x,k)=>s+x*d[k],0))*Math.min(1,(d.n+2)/8):0, named=f[0].s===phrase||p.maker.toLowerCase()===t?1/Math.sqrt(TWINS.get(f[0].s)):w.length>1&&f[0].s.includes(phrase)?.6:0;
+      return {p,lex,mean,all,v:A.lex*lex+A.mean*mean+(lex||mean>.3?A.love*Math.log2(1+p.love):0)+A.name*named}; }).sort((a,b)=>b.v-a.v);
+    // Shown is what comes near the best, and for one word everything that has it. Below `sure` nothing really fits, and the page says so.
+    const top=rated[0]?.v||0, near=w.length===1?x=>x.all&&x.lex>=.3:x=>x.all&&x.lex>=.45, sure=top>=A.sure||w.length===1&&rated.some(near);
+    let list=rated.filter(x=>x.v>=Math.max(.12,top*A.keep)||near(x)); if(!sure) list=top<A.none?[]:list.slice(0,6); else if(list.length>150&&w.length>1) list=list.slice(0,150);
+    return {list:list.map(x=>[x.p,x.v]),rated,words:[...new Set([...w,...also.flat()])].filter(x=>x.length>2),mended,sure,wish:w.length>1};
+  }
+  return {learn,find,cut,plain,stem,skip:SKIP,used:USED};
+};

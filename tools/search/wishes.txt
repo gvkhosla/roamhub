@@ -1,0 +1,133 @@
+stop agents from deleting files
+talk instead of typing
+tell me on my phone when an agent is done
+ask before dangerous commands
+can i have dictation
+import my pi sessions and continue from there
+connect to my local ai models
+let a thread read another thread's messages
+draw on screenshots to show the agent what i mean
+ask a quick question on the side without polluting the thread
+search the web
+jump between my messages in a long chat
+show math formulas in the chat
+record my screen while i talk
+3D printing
+add timers
+what would other models have cost me
+time tracking
+a whiteboard we can both draw on
+video calls in a session
+failing tests beside the diff
+print worksheets for my kids
+share my setup with my team
+make it pretty
+remind me to take a break
+how much of my claude plan is left
+use my chatgpt subscription
+i want to use my claude plan, not an api key
+keep track of my family's health
+family calendar
+what's for dinner
+turn my lights on and off
+play music while i work
+read the answers aloud to me
+see my emails
+answer whatsapp messages
+make slides for a talk
+edit excel files
+run it in a container so it can't break my mac
+start a virtual machine when i need one
+review a pull request
+see what changed before i commit
+let two models check each other's work
+several agents working on one goal
+see all my agents at once
+kanban board
+a simple todo list
+write down what we decided and why
+remember my project between sessions
+find something in my old conversations
+my chats get too long and it forgets things
+spend fewer tokens
+keep my api keys secret from the model
+1password
+obsidian
+linear
+jira tickets
+telegram
+discord
+use it from my phone
+iphone app
+reach my computer when i am away from home
+company sign in
+vim keys
+keyboard shortcuts
+dark theme
+change the font
+a little pet that keeps me company
+games to play while i wait
+中文
+translate everything into spanish
+draw a chart from my data
+diagrams
+make pictures with ai
+make a video
+use my own chrome where i am logged in
+let it click around in apps on my mac
+check how my website looks on a small screen
+raspberry pi
+look into my postgres database
+read a pdf
+do something every morning
+fix the build when it fails on github
+browse the files of my project
+/tree
+two sessions side by side
+give my sessions better names
+clean up old sessions
+undo what the agent did
+notion
+spotify
+stock prices
+send an invoice
+workout plan
+book a flight
+find a new job
+order a pizza
+water my plants
+kurowire
+plannotator
+herdr
+grok
+hermes
+worktrees
+worktee
+notifcations
+kanbn bord
+calender
+usage limits
+voice
+phone
+mothlight
+write my own plugin
+keep my plugins up to date
+which files did the agent touch
+how busy is my computer
+weather
+news every morning
+summarize youtube videos
+research a topic and show me the sources
+write up my meetings
+help me study for an exam
+get my pull requests merged one after another
+put my website online
+docker
+agents should ask me with buttons instead of text
+stop when it gets too expensive
+shorter answers please
+ask a smarter model for advice
+hide everything except the chat
+write the next message while it is still working
+prompts i use again and again
+save a chat as a file

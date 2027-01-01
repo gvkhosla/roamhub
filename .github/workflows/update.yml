@@ -1,0 +1,43 @@
+# Keeps roamhub.dev up to date without anybody's computer: the numbers every hour, new plugins every four.
+# Started on time by the Cloudflare clock (clock/), because GitHub's own timer comes hours late. Only people who may write to this project can start it.
+# What it knows from one run to the next lives in a private project (live/remember.sh), what it builds goes to the branch "live", and main is never touched.
+# Secrets: MEMORY_KEY opens that private project and nothing else. These are optional, and without one its step waits:
+# RADIUS_API_KEY (the model that sorts), TREG_TOKEN (new posts from X, needs the other one too), HIDE_X (who asked not to be shown with their posts).
+name: Update
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { type: choice, options: [full, numbers, posts], default: full }
+permissions: { contents: write }
+concurrency: { group: update, cancel-in-progress: false }
+jobs:
+  update:
+    if: github.repository == 'gvkhosla/roamhub' # a copy of this project does not start writing by itself
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: main }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { repository: gvkhosla/roamhub-memory, ssh-key: "${{ secrets.MEMORY_KEY }}", path: memory }
+      - name: What the last run knew
+        id: knew
+        run: cp -R memory/live memory/site . && test -s live/state.json && test -s site/live.js
+      - name: Update
+        timeout-minutes: 35 # it ends by itself long before; if not, what it knows is still kept below
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RADIUS_API_KEY: ${{ secrets.RADIUS_API_KEY }}
+          TREG_TOKEN: ${{ secrets.TREG_TOKEN }}
+          HIDE_X: ${{ secrets.HIDE_X }}
+          WIDE: "300" # seconds for the slower searches, in links.py and again in scan.py
+          SCAN: "560" # seconds for all of scan.py
+          REACH: "55" # seconds for reading the code of new and changed plugins (live/reach)
+          BUDGET: "1500" # after this many seconds only what must be done is begun
+          MODE: ${{ inputs.mode }}
+        run: |
+          git config user.name "Geet Khosla"; git config user.email "25150731+gvkhosla@users.noreply.github.com"
+          python3 live/cloud.py "$MODE"
+      - name: Remember
+        if: ${{ !cancelled() && steps.knew.outcome == 'success' }}
+        run: bash live/remember.sh

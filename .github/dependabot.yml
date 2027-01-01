@@ -1,0 +1,7 @@
+# Once a month: are there newer versions of the actions our workflows use? They are pinned to an exact version.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    groups: { actions: { patterns: ["*"] } }

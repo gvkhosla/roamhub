@@ -1,0 +1,28 @@
+name: Something is wrong about a plugin
+description: The wrong kind, a copy, gone, or yours and should not be here.
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Which plugin?
+      description: Its link on GitHub or on the page.
+      placeholder: github.com/you/your-plugin
+    validations:
+      required: true
+  - type: dropdown
+    id: what
+    attributes:
+      label: What is wrong?
+      options:
+        - It is the wrong kind
+        - It is a copy of another one
+        - It does not exist any more
+        - Its picture is wrong
+        - It is mine and should go
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: How should it be?

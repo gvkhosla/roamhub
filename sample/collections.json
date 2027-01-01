@@ -1,0 +1,102 @@
+[
+ {
+  "slug": "first-day",
+  "title": "Your first day with Pi Roam",
+  "line": "Small comforts you notice right away. Add them one at a time.",
+  "by": "RoamHub",
+  "plugins": [
+   {
+    "key": "dbachelder/pi-roam-threads",
+    "why": "Sorts your chats into what waits for you, what is running and what is done."
+   },
+   {
+    "key": "w3cj/pi-roam-styles",
+    "why": "Change fonts, sizes, corners and tabs, and watch the page change as you go."
+   },
+   {
+    "key": "badlogic/pi-roam-voice",
+    "why": "Talk to your agent and hear it answer. The voices run on your own computer."
+   },
+   {
+    "key": "rolandkakonyi/pi-roam-annotations",
+    "why": "Comment on sentences in an answer as you read, then send all comments at once."
+   },
+   {
+    "key": "vandaimer/pi-threads",
+    "why": "Ask a side question without losing your place in the main chat."
+   },
+   {
+    "key": "chsanch/pi-roam-plan-limits",
+    "why": "See how much of your plan you have used, right below the message box."
+   },
+   {
+    "key": "isagi-y0ichi/pi-plugin-board",
+    "why": "After a few weeks, see which plugins you really use and which can go."
+   }
+  ]
+ },
+ {
+  "slug": "more-than-code",
+  "title": "Not only for code",
+  "line": "Mail, money, music and a diary. Nobody here has to write a program.",
+  "by": "RoamHub",
+  "plugins": [
+   {
+    "key": "matthias/pi-roam-connections/plugins/connections",
+    "why": "Your agent can use your mail, files and calendar, and you decide how far."
+   },
+   {
+    "key": "T3-Venture-Labs-Limited/pi-roam-plugins/journal",
+    "why": "A few minutes of questions, morning and evening, kept in your own notes."
+   },
+   {
+    "key": "petriakovenko/pi-ledger",
+    "why": "Keep track of accounts and spending, and ask your agent where it all went."
+   },
+   {
+    "key": "jal-co/pi-roam-spotify",
+    "why": "Ask for something calm and it plays. The controls need Spotify Premium."
+   },
+   {
+    "key": "nguyenhoanrv/pi-roam-blog-lingo",
+    "why": "Paste a link and read the whole article in your own language."
+   },
+   {
+    "key": "IsroilovA/pi-roam-family-health",
+    "why": "Step on a Xiaomi scale and see which way the whole family is going."
+   }
+  ]
+ },
+ {
+  "slug": "from-your-phone",
+  "title": "From your phone",
+  "line": "Your agents keep working at home. You look in from the sofa or the train.",
+  "by": "RoamHub",
+  "plugins": [
+   {
+    "key": "LEUNGUU/pi-pocket",
+    "why": "Your sessions become a chat list, with everything in reach of your thumb."
+   },
+   {
+    "key": "Lamer217/pi-roam-web-push",
+    "why": "Your phone tells you when an agent is done, failed or has a question."
+   },
+   {
+    "key": "geronimi73/pi-roam-tinyasr",
+    "why": "Speak instead of typing. Your voice becomes text on the phone itself."
+   },
+   {
+    "key": "j10t-dev/roam-phone-upload",
+    "why": "Take a photo with your phone, and it lands in the message on your computer."
+   },
+   {
+    "key": "badlogic/pi-roam-desktop-apps",
+    "why": "Put one chat or one small tool on your home screen, with an icon of its own."
+   },
+   {
+    "key": "itsaxon/pi-roam-tailscale",
+    "why": "Reach your Pi from anywhere over your own private Tailscale network."
+   }
+  ]
+ }
+]

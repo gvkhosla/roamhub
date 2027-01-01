@@ -1,0 +1,38 @@
+# Only what is listed here belongs to the project; whatever else lies beside it on somebody's machine stays there.
+/*
+!/.gitignore
+!/.github
+!/README.md
+!/CONTRIBUTING.md
+!/LICENSE
+!/NOTICE.md
+!/run.py
+!/site
+!/live
+!/web
+!/clock
+!/tools
+!/tests
+!/docs
+!/sample
+.vercel
+.env*
+__pycache__
+.DS_Store
+# What the updates write is kept elsewhere (docs/running.md). Only what never changes by itself is here.
+# The /site/ lines are also the list of what web.py and run.py fetch from the published site: add a line when an update writes another file there.
+/web/public
+/site/live.js
+/site/reach.json
+/site/collections.json
+/live/last-run.txt
+/live/*.json
+!/live/base.json
+!/live/off.json
+!/live/questions.json
+!/live/ideas-question.json
+!/live/ideas-cut.json
+!/live/feed-question.json
+/live/force
+/live/look*.py
+/live/patch.py

@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../site/style.css"><style>
+body{margin:0;width:1200px;height:630px;overflow:hidden;position:relative;background:#fcfcfc;color:#1c1c1c}
+.m{position:absolute;left:44px;top:32px;display:flex;gap:13px;align-items:center;font:400 34px/36px var(--serif);letter-spacing:-.01em}.m b{font-weight:400}.m em{font-style:italic;color:#d1574c;margin-left:.035em}.u{position:absolute;right:44px;top:32px;font:400 23px/36px var(--sans);color:#626262}
+h1{position:absolute;left:0;right:0;top:86px;font-size:72px;line-height:84px;text-align:center;white-space:nowrap}
+canvas{position:absolute;left:0;top:0;image-rendering:pixelated}
+</style><canvas></canvas><div class="m"><svg shape-rendering="crispEdges" width="34" height="34" viewBox="0 0 4 4" aria-hidden="true"><path fill="#f08f88" d="M1 1h1.04v1.04h-1.04z"/><path fill="#f08f88" d="M2 1h1.04v1.04h-1.04z"/><path fill="#f08f88" d="M3 1h1.04v1.04h-1.04z"/><path fill="#f08f88" d="M3 2h1.04v1.04h-1.04z"/><path fill="#4d9abf" d="M0 2h1.04v1.04h-1.04z"/><path fill="#4d9abf" d="M0 3h1.04v1.04h-1.04z"/><path fill="#4d9abf" d="M1 3h1.04v1.04h-1.04z"/><path fill="#4d9abf" d="M2 3h1.04v1.04h-1.04z"/><path fill="#efbe58" d="M1 0h1.04v1.04h-1.04z"/><path fill="#efbe58" d="M3 0h1.04v1.04h-1.04z"/></svg><b>Roam<em>Hub</em></b></div><div class="u">roamhub.dev</div><h1></h1>
+<script src="../site/data.js"></script><script src="../site/live.js"></script><script src="../site/island.js"></script><script src="plugins.js"></script><script>
+// One kind: its island alone, as large as whole pixels allow (tools/cards.py).
+window.card=(t,name)=>{ const [a,...b]=name.split(' '); document.querySelector('h1').textContent=name; const list=ALL.filter(p=>p.t===t).map((p,i)=>({...p,i})), I=Island(list,COLORS); I.layout(1.5); I.boats=I.boats.filter(b=>{ const x=I.ox+(b.x-b.y)*I.s; return x>4&&x<I.w-5; }); I.tones(false); I.step(null,1e6); I.draw();
+  // the painted part only, so that it stands in the middle
+  let x0=1e9,x1=0,y0=1e9,y1=0; for(let y=0;y<I.h;y++) for(let x=0;x<I.w;x++) if(I.buf[y*I.w+x]){ x0=Math.min(x0,x); x1=Math.max(x1,x); y0=Math.min(y0,y); y1=Math.max(y1,y); } const w=x1-x0+1, h=y1-y0+1, k=Math.max(1,Math.min(7,Math.floor(Math.min(1100/w,420/h)))), c=document.querySelector('canvas');
+  c.width=I.w*k; c.height=I.h*k; c.style.left=Math.round(600-(x0+w/2)*k)+'px'; c.style.top=Math.round(184+(630-184-22-h*k)/2-y0*k)+'px'; I.put(c.getContext('2d'),0,0,k); return [list.length,w,h,k]; };
+ // The whole archipelago as it stands, for the foot of those pages: smooth when it shrinks, so at twice its size.
+window.whole=(wide,night)=>{ const I=Island(ALL,COLORS); I.layout(wide); I.tones(night); I.step(null,1e6); I.draw(); const c=document.createElement('canvas'); c.width=I.w*2; c.height=I.h*2; I.put(c.getContext('2d'),0,0,2); return [c.toDataURL(),I.w,I.h]; };
+</script>

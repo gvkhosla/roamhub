@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RoamHub: find, compare and install Pi Roam plugins</title>
+<meta name="description" content="Every Pi Roam plugin we could find, on one map. Search by what you need, see what’s trending today, and add your own.">
+<script src="theme.js"></script>
+<link rel="preload" href="niphra-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="niphra-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="pack.js" defer></script>
+<script src="island.js" defer></script>
+<script src="app.js" defer></script>
+<script src="text.js" async></script>
+<script src="collections.js" async></script>
+<link rel="prefetch" as="script" id="touchfile" href="touch.js">
+<link rel="x-later" id="seekfile" href="search.js"><link rel="x-later" id="wordsfile" href="words.bin">
+</head>
+<body>
+<a class="skip" href="#all">Skip to the plugins</a>
+<header class="top wrap" id="top">
+  <a class="mark" href="#top" aria-label="RoamHub, to the top"><svg class="blocks" shape-rendering="crispEdges" width="28" height="28" viewBox="0 0 4 4" aria-hidden="true"><path class="q0" fill="#f08f88" d="M0 0h1.04v1.04h-1.04z"/><path class="q1" fill="#f08f88" d="M0 0h1.04v1.04h-1.04z"/><path class="q2" fill="#f08f88" d="M0 0h1.04v1.04h-1.04z"/><path class="q3" fill="#f08f88" d="M0 0h1.04v1.04h-1.04z"/><path class="q4" fill="#4d9abf" d="M0 0h1.04v1.04h-1.04z"/><path class="q5" fill="#4d9abf" d="M0 0h1.04v1.04h-1.04z"/><path class="q6" fill="#4d9abf" d="M0 0h1.04v1.04h-1.04z"/><path class="q7" fill="#4d9abf" d="M0 0h1.04v1.04h-1.04z"/><path class="q8" fill="#efbe58" d="M0 0h1.04v1.04h-1.04z"/><path class="q9" fill="#efbe58" d="M0 0h1.04v1.04h-1.04z"/></svg><b>Roam<em>Hub</em></b></a>
+  <nav aria-label="Main"><a href="#collections">Collections</a><a href="#trending">Trending</a><a href="#all">Plugins</a><a href="#made">Sharing</a><a class="hot" href="#share">Add yours</a><i aria-hidden="true"></i><a href="https://pi.dev/roam" target="_blank" rel="noopener">Pi Roam<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 9.500l7-7M4 2.500h5.500V8"/></svg></a></nav>
+  <div class="tools"><a class="gh" href="https://github.com/gvkhosla/roamhub" target="_blank" rel="noopener" aria-label="RoamHub on GitHub" title="RoamHub on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.580 0 0 3.580 0 8c0 3.540 2.290 6.530 5.470 7.590.4.070.550-.170.550-.380 0-.190-.010-.820-.010-1.490-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.200-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.200-.360-1.020.080-2.120 0 0 .670-.210 2.200.820.640-.180 1.320-.270 2-.270s1.360.090 2 .270c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480 0 1.070-.010 1.930-.010 2.200 0 .210.150.460.550.380A8.010 8.010 0 0 0 16 8c0-4.420-3.580-8-8-8z"/></svg></a><button type="button" id="theme" aria-label="Theme"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="t-system" d="M3 4h14v9H3zM8 16h4M10 13v3"/><path class="t-light" d="M10 6.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM10 2v2M10 16v2M2 10h2M16 10h2M4.300 4.300l1.400 1.400M14.300 14.300l1.400 1.400M4.300 15.700l1.400-1.400M14.300 5.700l1.400-1.400"/><path class="t-dark" d="M16 12A7 7 0 0 1 8 4a6.500 6.500 0 1 0 8 8z"/></svg></button>
+  <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></summary><div><a href="#collections">Collections</a><a href="#trending">Trending</a><a href="#all">Plugins</a><a href="#made">Sharing</a><a class="hot" href="#share">Add yours</a><a href="#start">New to Pi Roam?</a><a href="https://pi.dev/roam" target="_blank" rel="noopener">Pi Roam</a><a href="https://github.com/gvkhosla/roamhub" target="_blank" rel="noopener">Code on GitHub</a><button type="button" id="theme2"></button></div></details></div>
+</header>
+
+<main>
+<section class="hero" aria-label="Find a plugin">
+  <div class="say wrap">
+    <h1>There’s a Pi&nbsp;Roam plugin for <em>that</em></h1>
+    <p class="lead">People have made <span data-total>2,190</span> so far. Say what you need, and see which ones do it.</p>
+    <form role="search" id="ask" action="">
+      <label class="field"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.500 3a5.500 5.500 0 1 0 0 11 5.500 5.500 0 0 0 0-11zM12.500 12.500L17 17"/></svg><input id="q" name="q" type="search" placeholder="What should it do?" aria-label="Search plugins" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>
+    </form>
+    <p class="tries" id="tries">Try <span><button type="button">talk instead of typing</button></span><span class="wide">, <button type="button">hide my passwords</button>, </span><span class="wide"><button type="button">tell me when it’s done</button></span><span class="last"> or <button type="button">3D printing</button></span>.</p>
+    <div class="tries hits" id="hits" hidden></div>
+  </div>
+  <div class="map" id="mapbox"><canvas id="map" role="img" aria-label="An archipelago in pixel art: an island for each kind of plugin, a block for each plugin, taller with more stars. What you search for rises."></canvas><div id="tags"></div><div class="tip" id="tip" aria-hidden="true"></div></div>
+  <p class="small wrap" id="since"><span>Every block is a plugin. The taller, the more stars.</span><span class="fresh">Collected from <a href="#counting" id="sources">GitHub, npm, X and plugin directories</a>. Updated <span data-when>today</span>.</span></p>
+</section>
+
+<section class="wrap" id="collections">
+  <div class="head"><div><h2>Collections</h2><p>Plugins that go well together, each with a reason</p></div><a class="go" href="/collections#share">Share your own <span aria-hidden="true">→</span></a></div>
+  <ul id="sets" role="list"><!--collections--></ul>
+  <a class="go narrow" href="/collections">All collections <span aria-hidden="true">→</span></a>
+</section>
+
+<section class="wrap" id="trending">
+  <div class="head"><div><h2 id="hotname">Trending</h2><p id="hotwhy">New GitHub stars in the last 24 hours</p></div><a class="btn launch" href="#share">Add yours <span aria-hidden="true">→</span></a></div>
+  <ul id="board" role="list"></ul>
+</section>
+
+<section class="wrap" id="all">
+  <div class="head"><h2 id="listname">All plugins</h2><span><span id="count" role="status"></span><button type="button" class="link" id="wipe" hidden>Clear</button></span></div>
+  <div class="bar">
+    <div class="tabs" id="sort" role="group" aria-label="Order"><button type="button" data-by="best" hidden>Best match</button><button type="button" data-by="stars">Most starred</button><button type="button" data-by="hot">Trending</button><button type="button" data-by="new">Newest</button></div>
+    <label class="field"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.500 3a5.500 5.500 0 1 0 0 11 5.500 5.500 0 0 0 0-11zM12.500 12.500L17 17"/></svg><input id="q2" type="search" placeholder="Search" aria-label="Search the list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>
+    <label class="pick"><select id="kind" aria-label="Kind of plugin"></select></label>
+    <details class="more"><summary aria-label="Filter"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h7M14 6h3M3 14h3M10 14h7M12 4v4M8 12v4"/></svg><span id="narrowed">Filter</span></summary><div><label class="pick inside"><select id="kind2" aria-label="Kind of plugin"></select></label><label id="fitbox"><input id="fits" type="checkbox"><span>Fits Pi Roam <span data-roam>1.12</span></span></label><label title="No programs, files or internet found in its code"><input id="inside" type="checkbox"><span>Stays inside Pi</span></label><label><input id="ready" type="checkbox"><span>One-line install</span></label><label><input id="tried" type="checkbox"><span>Has tests</span></label></div></details>
+  </div>
+  <ul id="results" role="list" aria-label="Plugins found"></ul>
+  <button type="button" class="btn quiet" id="more" hidden>Show more</button>
+</section>
+
+<section class="wrap" id="made" hidden>
+  <div class="head"><h2>What are people sharing?</h2><a class="btn fromx" aria-label="More on X: the latest posts about Pi Roam" href="https://x.com/search?q=%22Pi%20Roam%22&amp;f=live" target="_blank" rel="noopener"><span>More on</span><svg viewBox="1.254 2.25 21.5 19.5" aria-hidden="true"><path d="M18.244 2.250h3.308l-7.227 8.260 8.502 11.240H16.170l-5.214-6.817L4.990 21.750H1.680l7.730-8.835L1.254 2.250H8.080l4.713 6.231zm-1.161 17.520h1.833L7.084 4.126H5.117z"/></svg></a></div>
+  <ul class="posts" id="posts" role="list" tabindex="0" aria-label="Posts from X"></ul>
+</section>
+
+<section class="wrap ends">
+  <div id="share">
+    <h2>Made one? <em>Add it</em></h2>
+    <p class="lead">Paste your GitHub link to put it on the map, next to the plugins like it.</p>
+    <form id="mine"><div class="row"><input id="maker" type="text" aria-label="The GitHub link of your plugin, or your GitHub name" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url" placeholder="github.com/you/your-plugin"><button class="btn" type="submit">Check</button></div></form>
+    <div id="mineout" role="status"></div>
+    <a class="go" href="https://github.com/earendil-works/pi/blob/main/apps/roam/docs/writing-plugins.md" target="_blank" rel="noopener">How to write a plugin <span aria-hidden="true">→</span></a>
+  </div>
+  <div id="start">
+    <h2>New to Pi&nbsp;Roam?</h2>
+    <p class="lead">A place on your own computer where you and your agents work together. Everything in it is a plugin.</p>
+    <div class="snippet setup"><code tabindex="0">curl -fsSL https://pi.dev/roam/install.sh | sh</code><button type="button" data-copy="curl -fsSL https://pi.dev/roam/install.sh | sh" aria-label="Copy the install command"></button></div>
+    <p class="links ways"><a class="go" href="https://pi.dev/download" target="_blank" rel="noopener">Mac and Windows app <span aria-hidden="true">→</span></a><a class="go" href="https://docs.earendil.com/pi/latest/roam" target="_blank" rel="noopener">Documentation <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+</main>
+
+<dialog id="sheet" class="window" aria-labelledby="sheetname"><div class="chrome"><i></i><i></i><i></i><span id="sheetname"></span><button type="button" id="shut" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.500 3.500l9 9M12.500 3.500l-9 9"/></svg></button></div><div id="sheetbody" tabindex="-1" autofocus></div></dialog>
+
+<footer class="wrap">
+  <div class="foot"><div><svg shape-rendering="crispEdges" width="20" height="20" viewBox="0 0 4 4" aria-hidden="true"><path fill="#f08f88" d="M1 1h1.04v1.04h-1.04z"/><path fill="#f08f88" d="M2 1h1.04v1.04h-1.04z"/><path fill="#f08f88" d="M3 1h1.04v1.04h-1.04z"/><path fill="#f08f88" d="M3 2h1.04v1.04h-1.04z"/><path fill="#4d9abf" d="M0 2h1.04v1.04h-1.04z"/><path fill="#4d9abf" d="M0 3h1.04v1.04h-1.04z"/><path fill="#4d9abf" d="M1 3h1.04v1.04h-1.04z"/><path fill="#4d9abf" d="M2 3h1.04v1.04h-1.04z"/><path fill="#efbe58" d="M1 0h1.04v1.04h-1.04z"/><path fill="#efbe58" d="M3 0h1.04v1.04h-1.04z"/></svg><b>Roam<em>Hub</em></b></div>
+    <p><span>A community page by <a href="https://x.com/geetkhosla" target="_blank" rel="noopener">Geet Khosla</a>, started from <a href="https://radius.earendil.com/artifact/01may2700te9m90v7zpj690f72" target="_blank" rel="noopener">The First Week</a> by <a href="https://x.com/mitsuhiko" target="_blank" rel="noopener">Armin Ronacher</a>.</span> <span><a href="https://github.com/gvkhosla/roamhub" target="_blank" rel="noopener">RoamHub is open source</a>. So&nbsp;is&nbsp;<a href="https://pi.dev/roam" target="_blank" rel="noopener">Pi&nbsp;Roam</a>, made by <a href="https://earendil.com" target="_blank" rel="noopener">Earendil</a>.</span></p>
+    <nav aria-label="Code"><a class="gh" href="https://github.com/gvkhosla/roamhub" target="_blank" rel="noopener" aria-label="RoamHub on GitHub" title="RoamHub on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.580 0 0 3.580 0 8c0 3.540 2.290 6.530 5.470 7.590.4.070.550-.170.550-.380 0-.190-.010-.820-.010-1.490-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.200-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.200-.360-1.020.080-2.120 0 0 .670-.210 2.200.820.640-.180 1.320-.270 2-.270s1.360.090 2 .270c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480 0 1.070-.010 1.930-.010 2.200 0 .210.150.460.550.380A8.010 8.010 0 0 0 16 8c0-4.420-3.580-8-8-8z"/></svg></a></nav></div>
+  <details id="counting"><summary>Numbers, kinds and how this works</summary>
+    <h3>The numbers</h3><div class="sums" id="numbers">
+    <p><span data-total>2,190</span> plugins in <span data-n="projects">979</span> projects, by <span data-n="makers">548</span> makers. <span data-n="gain">0</span> stars in the last 24 hours. <span data-n="onit">0</span> projects already ask for Pi Roam <span data-n="minor">1.12</span>.</p>
+    <div class="ledger" id="ledger" role="img" aria-label="New plugin projects and npm downloads of Pi Roam, by day"></div></div>
+    <h3>Every kind of plugin</h3><ul class="kinds" role="list"><!--kinds--></ul>
+    <h3>How this works</h3><div class="how">
+    <p><b>Where the plugins come from.</b> Every four hours a program searches GitHub, npm, <a href="https://tangled.org" target="_blank" rel="noopener">Tangled</a>, the <a href="https://github.com/exomoon0/pi-roam-directory" target="_blank" rel="noopener">Pi Roam Directory</a>, <a href="https://plugins-for-pi.directory" target="_blank" rel="noopener">other public plugin lists</a>, and the links people post on X. We check what it finds for a <code>plugin.json</code> file.</p>
+    <p><b>How often.</b> Every hour: posts on X, stars, versions, downloads, and the plugins you send in. New plugins are looked for every four hours.</p>
+    <p><b>What we leave out.</b> Forks, copies, examples and tests. An AI model drops spam and picks the kind from the description, so some will be in the wrong place. When GitHub no longer shows a project, its install line goes at once, and the plugin after three checks. What we take off ourselves, and why, is in <a href="/taken-off.json">taken-off.json</a>. Private projects are missing.</p>
+    <p><b>Trending</b> is who gained the most stars in the last 24 hours, counted again with every update. A star from the maker, from an account younger than a month or from one that never did anything does not count. For a card a project needs three that do, a day of age, code we could read, and words of its own, and each maker gets one. <b>Stars</b> belong to a project and not to one plugin in it. Only projects begun since 20 December are ranked. They are not installs.</p>
+    <p><b>Search</b> looks at the words and at what they mean. It runs in your browser, so nobody sees what you type. <b>Newest</b> goes by day. Within a day, plugins with a picture, a licence and an install line come first, one for each maker.</p>
+    <p><b>One-line install</b> means the plugin sits at the top of its project, or the project’s package.json lists it. We work that out and do not try it. “Changed” is the project’s last change. “Has tests” means there is a test file in its folder.</p>
+    <p id="touch"><b>How we read the code.</b> “What it can touch” comes from a program that downloads each plugin’s code, reads it without running it, and looks for the places where it starts programs, opens files, goes online, uses keys or works with your agents. It reads what Pi Roam would load, and again when the project changes. “Stays inside Pi” means it found none of the first four, nothing that gives your agents orders, and no part it could not read. It can miss things and it can be wrong, and it says what a plugin is able to do, not what it means to do. Pi Roam does not fence plugins in, so this is no promise that one is safe.</p>
+    <p><b>Fits</b> compares the Pi Roam a project asks for in its package.json with the one that is out. It is the maker’s word, not a test, and many projects say nothing.</p>
+    <p><b>Sending one in.</b> “Add yours” opens a post on <a href="https://github.com/gvkhosla/pi-roam-plugins-community" target="_blank" rel="noopener">GitHub</a>. A program looks at it, and if everything is there the plugin is on the map at the next update.</p>
+    <p><b>Posts</b> are public ones from X. A model picks those that show something made, so a few will not belong. Is one yours and should go? <a href="https://x.com/geetkhosla" target="_blank" rel="noopener">Write to me</a>.</p>
+    <p><b>Downloads</b> are npm’s, a day late, and include updates and automated builds. Days are in UTC, and today is not over yet. The pictures in the list come from the READMEs, as their makers left them.</p>
+    <p><b>Data.</b> Everything here is also in <a href="/plugins.json">plugins.json</a>, for agents in <a href="/llms.txt">llms.txt</a>, and new plugins come by <a href="/feed.xml">RSS</a>.</p>
+    <p><b>Design.</b> Set in Earendil’s open typefaces Niphra <a href="/niphra-serif.txt">Serif</a>, <a href="/niphra-sans.txt">Sans</a> and <a href="/niphra-mono.txt">Mono</a>. First map after Fishbiscuit.</p>
+  </div></details>
+  <p class="mark-note">Pi is a trademark of Earendil Inc. This project is not affiliated with, endorsed by, or sponsored by Earendil Inc.</p>
+</footer>
+</body>
+</html>
