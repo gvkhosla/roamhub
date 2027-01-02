@@ -85,7 +85,7 @@ def build(src,out,rows):
     sizes=json.loads(subprocess.run(['node',str(root/'live/islets.mjs'),str(out)],input=json.dumps(isles),capture_output=True,text=True,check=True,timeout=60).stdout) if C else {}
     def islet(slug,k=2): w,h=sizes[slug]; u=f"{HOME}/collections/{slug}"; return f'<i class="islet" style="--w:{w*k}px;--h:{h*k}px;--day:url({u}-day.png);--night:url({u}-night.png)"></i>'
     there=lambda f:(out/(f+'.html')).exists() or (out/f/'index.html').exists()
-    plugin=lambda p:f"{HOME}/p/{p['key']}" if there('p/'+p['key']) else f"{HOME}?plugin={p['key']}"
+    plugin=lambda p:f"{HOME}/p/{p['key']}" # every plugin has a page; homes.py makes them after this
     def maker(m): return f'{HOME}/by/{m.lower()}' if there('by/'+m.lower()) else f'https://github.com/{m}'
     by=lambda c:'' if c['by']==OURS else f'''by <a href="{e(maker(c['by']))}">{e(c['by'])}</a>'''
     mark=re.search(r'<svg class="blocks".*?</svg>',(src/'index.html').read_text(),re.S)[0]

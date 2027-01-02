@@ -1,6 +1,6 @@
 """Builds ../web/public from ../site. With "deploy" it puts that on the branch "live" on GitHub, from where Vercel puts it on roamhub.dev, and checks that it is there.
 The branch is always one single commit with nothing but the built site, and main holds only what people wrote. GitHub may still keep older versions of the branch and show them to whoever knows their address: so publish from a private project (where roamhub.dev comes from today), never from a public one."""
-import base64,hashlib,html,json,os,pathlib,re,shutil,subprocess,sys,tempfile,time,urllib.request
+import base64,hashlib,html,json,os,pathlib,re,shutil,subprocess,sys,tempfile,time,urllib.request,urllib.parse
 root=pathlib.Path(__file__).resolve().parent.parent; site,web=root/'site',root/'web'; base='/'; out=web/'public'
 def git(*a,may_fail=False,**env):
     r=subprocess.run(['git',*a],cwd=root,capture_output=True,text=True,timeout=300,env={**os.environ,**env})
@@ -51,6 +51,12 @@ shutil.copytree(web/'cards',out/'cards')
 import homes
 (out/'page.css').write_text(f":root{{--wide:{pack['ratio']['wide'][0]}/{pack['ratio']['wide'][1]};--tall:{pack['ratio']['tall'][0]}/{pack['ratio']['tall'][1]}}}"+re.sub(r'/\*.*?\*/|\n\s*','',(out/'style.css').read_text()+(site/'page.css').read_text(),flags=re.S))
 print('pages',homes.build(site,out,theme,mark))
+# No link may lead back to the page it stands on, or to a page that is not there.
+for f in [*out.glob('*.html'),*out.glob('collections/*.html'),*list(out.glob('by/*.html'))[:40]]:
+    if f.name=='index.html': continue
+    for h in set(re.findall(r'<a [^>]*?href="([^"#]*)"',f.read_text())):
+        to=html.unescape(h).split('?')[0]; fine=h.startswith(('http','mailto:')) or to.startswith('/') and (to=='/' or (out/urllib.parse.unquote(to[1:])).exists() or (out/(urllib.parse.unquote(to[1:])+'.html')).exists())
+        if h and not fine: sys.exit(f'a link that leads nowhere, in {f.relative_to(out)}: {h}')
 if not DEPLOY: sys.exit()
 if not AUTO: # by hand: what was written goes to main first
     git('add','-A')
